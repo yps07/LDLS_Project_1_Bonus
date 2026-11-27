@@ -1,0 +1,18 @@
+Mamba-3 CPU decode validation
+Reference: CPU PyTorch port of upstream selective_state_update_fused_ref_v2
+Rotary reference: upstream apply_rotary_qk_inference_reference equations
+Upstream: https://github.com/state-spaces/mamba (commit e9594ce1c732d97440f0332fdc43170a2294dbfa)
+Paper: https://arxiv.org/abs/2603.15569
+Host: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+PyTorch: 2.7.1+cpu (CPU)
+Compiler: C:\msys64\ucrt64\bin\g++.EXE
+Steps per correctness case: 1000; tolerance: atol=2e-10, rtol=2e-09
+State shape: [value_head_dim=16, state_size=32] (512 float64 state elements)
+
+m3_siso / scalar: PASS; max_abs=1.332268e-15; kernel_peak_rss=12.14 MiB; components={'state': 6.245004513516506e-17, 'output': 4.163336342344337e-17, 'angle': 1.1102230246251565e-16, 'B_cache': 1.3322676295501878e-15, 'x_cache': 0.0}
+m3_siso / avx2: PASS; max_abs=1.332268e-15; kernel_peak_rss=12.17 MiB; components={'state': 7.632783294297951e-17, 'output': 4.163336342344337e-17, 'angle': 1.6653345369377348e-16, 'B_cache': 1.3322676295501878e-15, 'x_cache': 0.0}
+m3_mimo_r4 / scalar: PASS; max_abs=1.332268e-15; kernel_peak_rss=16.88 MiB; components={'state': 1.5265566588595902e-16, 'output': 2.7755575615628914e-17, 'angle': 7.28583859910259e-17, 'B_cache': 1.3322676295501878e-15, 'x_cache': 0.0}
+m3_mimo_r4 / avx2: PASS; max_abs=1.332268e-15; kernel_peak_rss=16.84 MiB; components={'state': 1.3877787807814457e-16, 'output': 2.3418766925686896e-17, 'angle': 1.1102230246251565e-16, 'B_cache': 1.3322676295501878e-15, 'x_cache': 0.0}
+m2_siso_baseline / scalar: PASS; max_abs=1.110223e-16; kernel_peak_rss=9.08 MiB; components={'state': 2.7755575615628914e-17, 'output': 1.1102230246251565e-16}
+m2_siso_baseline / avx2: PASS; max_abs=1.387779e-16; kernel_peak_rss=11.77 MiB; components={'state': 3.469446951953614e-17, 'output': 1.3877787807814457e-16}
+Python/PyTorch harness sampled peak RSS: 212.71 MiB

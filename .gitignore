@@ -1,0 +1,16 @@
+# Generated inputs, traces, and native binaries
+generated/
+*.exe
+*.o
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# OS / editor noise
+Thumbs.db
+.DS_Store

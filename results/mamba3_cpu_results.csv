@@ -1,0 +1,7 @@
+case,mode,backend,state_elements,rank,steps_per_sequence,repetitions,mean_us_per_step,std_us_per_step,min_us_per_step,kernel_peak_rss_kb,estimated_bytes_per_step,estimated_flops_per_step,estimated_arithmetic_intensity_flop_per_byte,max_abs_error_vs_torch,validation_atol,validation_rtol
+m3_siso,Mamba-3 SISO,scalar,512,1,1000,7,2.51279,0.430122,2.1628,12432.0,10976,4088,0.372449,1.332268e-15,2e-10,2e-09
+m3_siso,Mamba-3 SISO,avx2,512,1,1000,7,1.77061,0.235299,1.4717,12464.0,10976,4088,0.372449,1.332268e-15,2e-10,2e-09
+m3_mimo_r4,Mamba-3 MIMO rank-4,scalar,512,4,1000,7,8.23636,0.521462,7.8815,17284.0,16736,14744,0.880975,1.332268e-15,2e-10,2e-09
+m3_mimo_r4,Mamba-3 MIMO rank-4,avx2,512,4,1000,7,5.2746,0.294156,4.9646,17248.0,16736,14744,0.880975,1.332268e-15,2e-10,2e-09
+m2_siso_baseline,Mamba-2 SISO,scalar,512,1,1000,7,0.7412,0.121652,0.501,9300.0,8984,2592,0.288513,1.110223e-16,2e-10,2e-09
+m2_siso_baseline,Mamba-2 SISO,avx2,512,1,1000,7,0.418543,0.0709221,0.3718,12056.0,8984,2592,0.288513,1.387779e-16,2e-10,2e-09
